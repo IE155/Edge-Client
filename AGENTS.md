@@ -635,6 +635,27 @@ Minecraft 集成验证覆盖：
   并使用共享 `MessageBoxApi`。
 - 不得迁移来源项目中的 `getinfo/getid.java`、网络、账号、遥测或其他无关功能。
 
+## 创造模式搜索当前契约
+
+创造模式物品栏的名称搜索常驻扩展中英文名称与物品 ID，**没有模块开关、没有设置项、没有语言键**。
+实现位于 `io.qzz.iie.search`，通过 `SessionSearchTreesMixin` 接入原版。
+
+- 使用 Mixin 的唯一原因：原版搜索树只在 `SessionSearchTrees.updateCreativeTooltips` 内部构建，
+  Fabric 没有提供替换该结果的客户端事件；注入点必须是该方法本身，不能用事件替代。
+- 注入 `updateCreativeTooltips`（HEAD 记录物品快照，TAIL 替换 `creativeByNameSearch`），
+  并注入 `rebuildAfterLanguageChange`（TAIL）——切换语言或重载资源包时原版只重跑已登记的
+  updater，不重新调用 `updateCreativeTooltips`，少了这个注入多语言索引会静默失效。
+- 不取消原方法：`register(CREATIVE_NAMES, ...)` 的重建登记必须保留。
+- 索引文本 = 当前语言 tooltip 行（原版行为）+ 英文名 + 简体中文名 + 物品 ID 路径。
+  不索引完整 `minecraft:xxx`，否则搜索 `minecraft` 会命中全部物品；带命名空间的查询仍由
+  原版 `Identifier` 树处理，语义不变。
+- 语言表用 `ClientLanguage.loadFrom` 载入，按「资源管理器实例 + 当前语言代码」缓存；
+  切换语言会换资源管理器实例，缓存自然失效。构建在 `Util.backgroundExecutor()` 上执行。
+- 语言表加载失败时降级为「当前语言 + 物品 ID」并记录警告，不得让界面线程的 `join()` 抛异常。
+- 标签搜索（`#` 开头）与配方搜索不受影响。
+- 已支持的额外语言只有 `en_us` 与 `zh_cn`；需要繁体中文等语言时扩展
+  `CreativeSearchSupport.extraLanguageCodes`。
+
 ## 完成定义
 
 变更只有在以下条件满足时才算完成：

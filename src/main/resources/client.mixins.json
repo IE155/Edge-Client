@@ -25,6 +25,7 @@
 		"PauseScreenMixin",
 		"PistonHeadRendererMixin",
 		"ScreenEffectRendererMixin",
+		"SessionSearchTreesMixin",
 		"SkyRendererMixin",
 		"SpriteContentsAnimationStateMixin",
 		"SpriteContentsMixin",

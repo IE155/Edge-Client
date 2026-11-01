@@ -99,6 +99,7 @@ import io.qzz.iie.module.impl.combat.autoweb.AutoWebTypes.PlacementPattern;
 import io.qzz.iie.module.impl.combat.autoweb.AutoWebTypes.TargetPriority;
 import io.qzz.iie.module.impl.combat.autoweb.AutoWebTypes.TargetSnapshot;
 import io.qzz.iie.module.impl.combat.autoweb.AutoWebTypes.TargetType;
+import io.qzz.iie.search.CreativeSearchContract;
 import io.qzz.iie.setting.BooleanSetting;
 import io.qzz.iie.setting.ChoiceOption;
 import io.qzz.iie.setting.ChoiceSetting;
@@ -229,6 +230,7 @@ public final class LogicTestSuite {
 		hudPositionsNormalizeLayoutAndPersist();
 		hudPositionDragCommitsOnlyOnRelease();
 		HudPositionEditorVisibilityContract.verify();
+		CreativeSearchContract.verify();
 		clickGuiShortcutPersistsFromControl();
 		keybindControlConfirmsCancelsAndClears();
 		keybindActionsUsePressEdgesAndIgnoreOpenScreens();
